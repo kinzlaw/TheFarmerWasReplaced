@@ -1,4 +1,5 @@
 while True:
-	move(North)
-	harvest()
-	
+    plant(Entities.Bush)
+    if can_harvest():
+        harvest()
+    move(North)
