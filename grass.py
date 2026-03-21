@@ -12,8 +12,8 @@ while True:
         for j in range(get_world_size()):
             harvest()
             if (i % 2 == 0) and (j % 2 == 0):
-                while get_water() < 0.75:
-                    use_item(Items.Water)
+                # while get_water() < 0.75:
+                #     use_item(Items.Water)
                 plant(Entities.Tree)
             move(North)
         move(West)
