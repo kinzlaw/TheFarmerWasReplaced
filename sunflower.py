@@ -2,8 +2,11 @@ import util
 
 util.till_grid(Grounds.Soil, True)
 
+GRID_SIZE = get_world_size()
+
 while True:
     start_time = get_time()
+    start_tick = get_tick_count()
     start_power = num_items(Items.Power)
 
     # harvest
@@ -22,4 +25,4 @@ while True:
             move(North)
         move(West)
 
-    quick_print(get_time() - start_time, num_items(Items.Power) - start_power)
+    quick_print(get_time() - start_time, get_tick_count() - start_tick, num_items(Items.Power) - start_power)
