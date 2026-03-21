@@ -17,27 +17,36 @@ def till_grid(ground_type, seed = None):
 def move_to(cx, cy, tx, ty):
     # 处理 X 轴方向
     dx = tx - cx
-    # if abs(dx) > GRID_SIZE / 2:
-    #     # 如果直接距离大于一半，说明跨界走更近
-    #     move_x = -1 if dx > 0 else 1
-    # elif dx == 0:
-    #     move_x = 0
-    # else:
-    #     move_x = 1 if dx > 0 else -1
+    if abs(dx) > GRID_SIZE / 2:
+        # 如果直接距离大于一半，说明跨界走更近(朝目标反向走)
+        if tx > cx: # 目标在右边,往左走
+            for _ in range(tx - GRID_SIZE, cx):
+                move(West)
+        else: # 目标在左边,往右走
+            for _ in range(cx - GRID_SIZE, tx):
+                move(East)
+    else: # 朝目标正向走
+        if tx > cx: # 目标在右边
+            for _ in range(cx, tx):
+                move(East)
+        else: # 目标在左边
+            for _ in range(tx, cx):
+                move(West)
 
-    # # 如果 X 轴已经对齐，处理 Y 轴
-    # if move_x != 0:
-    #     next_x = (cx + move_x) % GRID_SIZE
-    #     return (next_x, cy)
-
-    # # 处理 Y 轴方向
-    # dy = ty - cy
-    # if abs(dy) > GRID_SIZE / 2:
-    #     move_y = -1 if dy > 0 else 1
-    # elif dy == 0:
-    #     move_y = 0
-    # else:
-    #     move_y = 1 if dy > 0 else -1
-        
-    # next_y = (cy + move_y) % GRID_SIZE
-    # return (cx, next_y)
+    # 处理 y 轴方向
+    dy = ty - cy
+    if abs(dy) > GRID_SIZE / 2:
+        # 如果直接距离大于一半，说明跨界走更近(朝目标反向走)
+        if ty > cy: # 目标在上边,往下走
+            for _ in range(ty - GRID_SIZE, cy):
+                move(South)
+        else: # 目标在下边,往上走
+            for _ in range(cy - GRID_SIZE, ty):
+                move(North)
+    else: # 朝目标正向走
+        if ty > cy: # 目标在上边
+            for _ in range(cy, ty):
+                move(North)
+        else: # 目标在下边
+            for _ in range(ty, cy):
+                move(South)
