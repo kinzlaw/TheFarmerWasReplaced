@@ -1,2 +1,4 @@
 #use_item(Items.Water)
-print(get_water())
+#use_item(Items.Weird_Substance)
+print(get_entity_type())
+
